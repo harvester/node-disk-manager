@@ -55,6 +55,7 @@ func GetDiskBlockDevice(disk *block.Disk, nodeName, namespace string) *diskv1.Bl
 				DriveType:         disk.DriveType.String(),
 				IsRemovable:       disk.IsRemovable,
 				StorageController: disk.StorageController.String(),
+				Label:             disk.Label,
 				UUID:              disk.UUID,
 				PtUUID:            disk.PtUUID,
 				BusPath:           disk.BusPath,

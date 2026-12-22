@@ -97,6 +97,12 @@ There is a module `filter`. It comprises several filter functions, which
 have their own predicates to determine which block device should be collected by
 scanner and udev.
 
+The ConfigMap webhook rejects filter changes that newly exclude a provisioned
+or provisioning block device. This validation is best effort because it uses
+the BlockDevice status available to the webhook. Before upgrading, remove any
+existing filter rules that exclude disks in use: the scanner still applies
+existing filters, and the webhook does not repair existing conflicts.
+
 ### Disk Provisioning
 
 The controller of NDM listens for changes of `blockdevice` CR and performs
