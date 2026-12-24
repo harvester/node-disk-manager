@@ -55,6 +55,7 @@ func TestMatchUserExcludeFilters(t *testing.T) {
 		{name: "mount path", bd: newBd("/dev/sdb"), path: "/var/lib/harvester/extra-disks/abc", expectedFilter: pathFilterName},
 		{name: "label", bd: newBd("/dev/sdb"), labl: "DA*", expectedFilter: labelFilterName},
 		{name: "multipath devices are never filtered", bd: newBd("/dev/mapper/mpatha"), device: "/dev/*", vendor: "acme"},
+		{name: "device mapper paths are never filtered", bd: newBd("/dev/dm-0"), device: "/dev/*", vendor: "acme"},
 		{name: "no dev path", bd: newBd(""), vendor: "acme"},
 		{name: "nil filesystem", bd: func() *diskv1.BlockDevice {
 			bd := newBd("/dev/sdb")

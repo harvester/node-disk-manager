@@ -29,7 +29,7 @@ func IsExcludeProtected(bd *diskv1.BlockDevice) bool {
 func MatchUserExcludeFilters(bd *diskv1.BlockDevice, deviceFilter, vendorFilter, pathFilter, labelFilter string) (string, string, bool) {
 	devPath := bd.Status.DeviceStatus.DevPath
 	// Multipath devices are always accepted by the scanner, filters don't apply.
-	if devPath == "" || strings.HasPrefix(devPath, "/dev/mapper/") {
+	if devPath == "" || strings.HasPrefix(devPath, "/dev/mapper/") || strings.HasPrefix(devPath, "/dev/dm-") {
 		return "", "", false
 	}
 
