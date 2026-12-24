@@ -190,10 +190,17 @@ func (c *ConfigMapLoader) ParseAutoProvisionConfigs(yamlContent string) ([]AutoP
 
 // mergeFilterConfigs merges global and node-specific filter configurations
 func (c *ConfigMapLoader) mergeFilterConfigs(configs []FilterConfig) (deviceFilter, vendorFilter, pathFilter, labelFilter string) {
+	return c.MergeFilterConfigsForNode(configs, c.nodeName)
+}
+
+// MergeFilterConfigsForNode merges global and node-specific filter
+// configurations for the given node. It allows callers without a node of
+// their own (e.g. the webhook) to compute the filters of any node.
+func (c *ConfigMapLoader) MergeFilterConfigsForNode(configs []FilterConfig, nodeName string) (deviceFilter, vendorFilter, pathFilter, labelFilter string) {
 	var devices, vendors, paths, labels []string
 
 	for _, config := range configs {
-		if c.matchesHostname(config.Hostname, c.nodeName) {
+		if c.matchesHostname(config.Hostname, nodeName) {
 			devices = append(devices, config.ExcludeDevices...)
 			vendors = append(vendors, config.ExcludeVendors...)
 			paths = append(paths, config.ExcludePaths...)

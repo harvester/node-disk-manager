@@ -134,7 +134,7 @@ func runWebhookServer(ctx context.Context, cfg *rest.Config, options *config.Opt
 	bdValidator := blockdevice.NewBlockdeviceValidator(resourceCaches.bdCache, resourceCaches.storageClassCache, resourceCaches.pvCache,
 		resourceCaches.lhVolumeCache, resourceCaches.lhBackingImageCache, resourceCaches.lhNodeCache, resourceCaches.lhReplicaCache)
 	scValidator := storageclass.NewStorageClassValidator(resourceCaches.lvmVGCache)
-	cmValidator := configmap.NewConfigMapValidator()
+	cmValidator := configmap.NewConfigMapValidator(resourceCaches.bdCache)
 	var validators = []admission.Validator{
 		bdValidator,
 		scValidator,
